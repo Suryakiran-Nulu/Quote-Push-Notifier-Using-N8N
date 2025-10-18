@@ -1,0 +1,125 @@
+{
+  "name": "Quote Push Notifier",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9fcf6319-c6d6-4f52-a967-ce7203cfbf49",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "userKey": "uujzopdfqe9sbmkjzpz2yhcanyn1b8",
+        "message": "={{ $json.notificationMessage }}",
+        "priority": 1,
+        "additionalFields": {
+          "title": "={{ $json.notificationTitle }}"
+        }
+      },
+      "type": "n8n-nodes-base.pushover",
+      "typeVersion": 1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "aaa07a6c-04ad-4a57-bdc7-f89c05517c5c",
+      "name": "Push a message",
+      "credentials": {
+        "pushoverApi": {
+          "id": "zbIIOWkaLhTkZK3h",
+          "name": "Pushover account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4d8fac41-5405-45f7-9657-9a82f1261880",
+      "name": "Get quote"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n  \"notificationMessage\": \"{{$json.q}} -- {{$json.a}}\",\n  \"notificationTitle\": \"Daily Inspiration 🧘\"\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "3cbba842-b969-4d80-9d41-4d2d944f3755",
+      "name": "modifying quote"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get quote": {
+      "main": [
+        [
+          {
+            "node": "modifying quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "modifying quote": {
+      "main": [
+        [
+          {
+            "node": "Push a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bf24bf95-65be-491b-9d79-73159ed742ef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7ddca6f6f7d32dacbf4962623e779c30817b16d83f28248c11e577504d0e52d8"
+  },
+  "id": "G4A50VyYP4y2hcAG",
+  "tags": []
+}
